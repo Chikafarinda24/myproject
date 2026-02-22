@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>If I Had a Gun | For You</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,400&family=Inter:wght@200;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #0f0f0f;
+            --text-main: #e0e0e0;
+            --text-muted: #888888;
+            --accent: #d4af37;
+            --font-serif: 'Cormorant Garamond', serif;
+            --font-sans: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-serif);
+            font-weight: 300;
+        }
+
+        /* Hero Section - Compact */
+        .hero {
+            padding: 60px 0 40px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            letter-spacing: -1px;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+
+        .hero p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        /* Music Player */
+        .player-section {
+            margin: 40px 0;
+            padding: 30px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 4px;
+        }
+
+        .player-container {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .album-art {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .player-controls {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .track-info {
+            margin-bottom: 15px;
+        }
+
+        .track-title {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            color: #fff;
+            margin-bottom: 3px;
+        }
+
+        .track-artist {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        audio {
+            width: 100%;
+            height: 40px;
+            margin-top: 10px;
+            filter: invert(0.9);
+        }
+
+        /* Lyrics - Two Column Layout */
+        .lyrics-section {
+            padding: 40px 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .lyrics-column h3 {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .lyrics-content {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            font-style: italic;
+            color: #bbb;
+            line-height: 2.2;
+            text-align: center;
+        }
+
+        .lyrics-content .verse {
+            margin-bottom: 25px;
+        }
+
+        .lyrics-content .chorus {
+            color: #fff;
+            font-style: normal;
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin: 30px 0;
+            padding: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Gallery - Horizontal 3 Photos */
+        .gallery-section {
+            padding: 40px 0 60px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            border-radius: 4px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+            filter: grayscale(60%);
+        }
+
+        .gallery-item:hover img {
+            filter: grayscale(0%);
+            transform: scale(1.05);
+        }
+
+        /* Personal Note */
+        .note-section {
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .note-text {
+            font-size: 1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 2;
+            font-family: var(--font-serif);
+            font-style: italic;
+        }
+
+        .signature {
+            margin-top: 25px;
+            font-size: 1.2rem;
+            color: #fff;
+            font-family: var(--font-serif);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: rgba(255,255,255,0.2);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Fade In Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .lyrics-section { grid-template-columns: 1fr; gap: 40px; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .player-container { flex-direction: column; text-align: center; }
+            .album-art { width: 100px; height: 100px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Hero -->
+        <section class="hero fade-in">
+            <h1>If I Had a Gun</h1>
+            <p>Noel Gallagher's High Flying Birds</p>
+        </section>
+
+        <!-- Music Player -->
+        <section class="player-section fade-in">
+            <div class="player-container">
+                <img src="https://images.unsplash.com/photo-1493225255756-d9584f8606e9?q=80&w=400&auto=format&fit=crop" alt="Album Art" class="album-art">
+                <div class="player-controls">
+                    <div class="track-info">
+                        <div class="track-title">If I Had a Gun...</div>
+                        <div class="track-artist">For Someone Special</div>
+                    </div>
+                    <!-- Ganti 'your-song.mp3' dengan file lagu kamu -->
+                    <audio controls>
+                        <source src="your-song.mp3" type="audio/mpeg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lyrics -->
+        <section class="lyrics-section">
+            <div class="lyrics-column fade-in">
+                <h3>Verse 1</h3>
+                <div class="lyrics-content">
+                    <div class="verse">
+                        If I had a gun<br>
+                        I'd shoot the moon right down for you<br>
+                        But I don't have a gun<br>
+                        So I'll just sing this song for you
+                    </div>
+                    <div class="verse">
+                        And if I had a heart of stone<br>
+                        You'd find it made of gold<br>
+                        And if I had a voice to sing<br>
+                        I'd sing it loud and bold
+                    </div>
+                </div>
+            </div>
+
+            <div class="lyrics-column fade-in">
+                <h3>Chorus</h3>
+                <div class="lyrics-content">
+                    <div class="chorus">
+                        I would do anything for you<br>
+                        Anything at all<br>
+                        I would do anything for you
+                    </div>
+                    <div class="verse">
+                        And if I had a tale to tell<br>
+                        I'd tell it with a smile<br>
+                        And if I had a wish to make<br>
+                        I'd wish it for your sake
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery - 3 Photos Horizontal -->
+        <section class="gallery-section fade-in">
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?q=80&w=600&auto=format&fit=crop" alt="Us 1">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1522673607200-1645062cd958?q=80&w=600&auto=format&fit=crop" alt="Us 2">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1516589178581-a787064446b5?q=80&w=600&auto=format&fit=crop" alt="Us 3">
+                </div>
+            </div>
+        </section>
+
+        <!-- Personal Note -->
+        <section class="note-section fade-in">
+            <div class="note-text">
+                "Lagu ini mengingatkanku padamu. Aku mungkin tidak bisa menembak bulan untukmu, tapi aku berjanji akan selalu melakukan apa saja untuk membuatmu bahagia."
+                <div class="signature">— For You, With Love</div>
+            </div>
+        </section>
+
+        <footer>
+            Made with love
+        </footer>
+    </div>
+
+    <script>
+        // Fade in animation on scroll
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
